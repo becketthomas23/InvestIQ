@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvestIQ — Learn to Build Wealth</title>
+  <meta name="description" content="InvestIQ: The fun, AI-powered investing education app for students. Learn stocks, bonds, ETFs, and more with your personal AI tutor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ── Sidebar Nav ─────────────────────────────────────── -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">📈</span>
+        <span class="logo-text">InvestIQ</span>
+      </div>
+
+      <ul class="nav-links" role="navigation">
+        <li class="nav-item active" data-section="dashboard" id="nav-dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Dashboard</span>
+        </li>
+        <li class="nav-item" data-section="tutor" id="nav-tutor">
+          <span class="nav-icon">🤖</span>
+          <span class="nav-label">AI Tutor</span>
+        </li>
+        <li class="nav-item" data-section="learn" id="nav-learn">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">Learn</span>
+        </li>
+        <li class="nav-item" data-section="quiz" id="nav-quiz">
+          <span class="nav-icon">🧠</span>
+          <span class="nav-label">Quiz Arena</span>
+        </li>
+        <li class="nav-item" data-section="scenario" id="nav-scenario">
+          <span class="nav-icon">🎮</span>
+          <span class="nav-label">Scenarios</span>
+        </li>
+        <li class="nav-item" data-section="news" id="nav-news">
+          <span class="nav-icon">📰</span>
+          <span class="nav-label">Market News</span>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="xp-bar-wrap">
+          <div class="xp-label">
+            <span>⚡ XP</span>
+            <span id="xp-count">0</span>
+          </div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="xp-bar-fill"></div>
+          </div>
+        </div>
+        <div class="sidebar-stats">
+          <div class="stat-pill" title="Quizzes Completed">🏆 <span id="stat-quizzes">0</span></div>
+          <div class="stat-pill" title="Day Streak">🔥 <span id="stat-streak">0</span>d</div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── Main Content ────────────────────────────────────── -->
+    <main class="main-content">
+
+      <!-- DASHBOARD -->
+      <section class="section active" id="section-dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Welcome to <span class="gradient-text">InvestIQ</span></h1>
+            <p class="page-subtitle">Your AI-powered guide to building wealth — one concept at a time.</p>
+          </div>
+          <div class="badge-group">
+            <span class="badge badge-powered">⚡ Powered by Purdue GenAI</span>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <div class="module-card card-tutor" data-target="tutor" role="button" tabindex="0">
+            <div class="module-card-glow"></div>
+            <div class="module-card-icon">🤖</div>
+            <h2 class="module-card-title">AI Tutor</h2>
+            <p class="module-card-desc">Ask anything about investing. Your patient, always-on finance tutor.</p>
+            <div class="module-card-action">Chat Now →</div>
+          </div>
+          <div class="module-card card-learn" data-target="learn" role="button" tabindex="0">
+            <div class="module-card-glow"></div>
+            <div class="module-card-icon">📚</div>
+            <h2 class="module-card-title">Learn</h2>
+            <p class="module-card-desc">Bite-sized concept cards covering stocks, bonds, ETFs, crypto &amp; more.</p>
+            <div class="module-card-action">Start Learning →</div>
+          </div>
+          <div class="module-card card-quiz" data-target="quiz" role="button" tabindex="0">
+            <div class="module-card-glow"></div>
+            <div class="module-card-icon">🧠</div>
+            <h2 class="module-card-title">Quiz Arena</h2>
+            <p class="module-card-desc">AI-generated quizzes. Test your knowledge and earn XP.</p>
+            <div class="module-card-action">Take a Quiz →</div>
+          </div>
+          <div class="module-card card-scenario" data-target="scenario" role="button" tabindex="0">
+            <div class="module-card-glow"></div>
+            <div class="module-card-icon">🎮</div>
+            <h2 class="module-card-title">Scenarios</h2>
+            <p class="module-card-desc">Real-life decision games. What would YOU do with $10,000?</p>
+            <div class="module-card-action">Play Now →</div>
+          </div>
+        </div>
+
+        <div class="dashboard-bottom">
+          <div class="fun-fact-card glass-card" id="fun-fact-card">
+            <div class="fun-fact-header">
+              <span class="fun-fact-icon">💡</span>
+              <span class="fun-fact-label">Did You Know?</span>
+              <button class="btn-ghost" id="btn-new-fact">New Fact</button>
+            </div>
+            <p class="fun-fact-text" id="fun-fact-text">Loading a fun fact about investing...</p>
+          </div>
+
+          <div class="quick-concepts glass-card">
+            <div class="quick-concepts-header">
+              <span>🔥 Quick Concepts</span>
+            </div>
+            <div class="quick-concepts-list">
+              <div class="quick-concept-chip" data-concept="compound interest">Compound Interest</div>
+              <div class="quick-concept-chip" data-concept="index fund">Index Funds</div>
+              <div class="quick-concept-chip" data-concept="efficient frontier">Efficient Frontier</div>
+              <div class="quick-concept-chip" data-concept="value factor in investing">Value Factor</div>
+              <div class="quick-concept-chip" data-concept="momentum factor">Momentum Factor</div>
+              <div class="quick-concept-chip" data-concept="risk parity">Risk Parity</div>
+              <div class="quick-concept-chip" data-concept="P/E ratio">P/E Ratio</div>
+              <div class="quick-concept-chip" data-concept="diversification">Diversification</div>
+              <div class="quick-concept-chip" data-concept="dollar-cost averaging">DCA</div>
+              <div class="quick-concept-chip" data-concept="Fama-French factor model">Fama-French</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI TUTOR -->
+      <section class="section" id="section-tutor">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">🤖 <span class="gradient-text">FinBot</span></h1>
+            <p class="page-subtitle">Ask anything about investing. No question is too simple!</p>
+          </div>
+        </div>
+
+        <div class="chat-container glass-card">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-bubble bot-bubble">
+              <div class="bubble-avatar">🤖</div>
+              <div class="bubble-content">
+                <p>Hey there! I'm <strong>FinBot</strong>, your personal investing tutor powered by AI 🎉</p>
+                <p>I'm here to explain <em>anything</em> about money and investing in plain English — no jargon, no boring textbooks. Ask me anything!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-prompts" id="chat-prompts">
+            <button class="prompt-chip" data-prompt="What is a stock and why should I care about it?">What is a stock? 📊</button>
+            <button class="prompt-chip" data-prompt="How does compound interest work? Give me a simple example with numbers.">Compound interest 💰</button>
+            <button class="prompt-chip" data-prompt="What's the difference between a stock and a bond?">Stocks vs Bonds ⚖️</button>
+            <button class="prompt-chip" data-prompt="How do I start investing with just $100?">Start with $100 🚀</button>
+            <button class="prompt-chip" data-prompt="What is an index fund and why do experts love them?">Index Funds 📈</button>
+            <button class="prompt-chip" data-prompt="What is risk and how do I manage it when investing?">Managing Risk 🛡️</button>
+          </div>
+
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Ask anything about investing..." autocomplete="off" />
+            <button class="btn-send" id="btn-send" title="Send message">
+              <span class="send-icon">➤</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEARN -->
+      <section class="section" id="section-learn">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">📚 <span class="gradient-text">Learn</span></h1>
+            <p class="page-subtitle">Master the fundamentals with bite-sized concept cards.</p>
+          </div>
+        </div>
+
+        <div class="learn-tabs" id="learn-tabs" role="tablist">
+          <button class="learn-tab" data-category="allocation" role="tab">🗂️ Asset Alloc</button>
+          <button class="learn-tab" data-category="factors" role="tab">🔬 Factors</button>
+          <button class="learn-tab active" data-category="basics" role="tab">🌱 Basics</button>
+          <button class="learn-tab" data-category="stocks" role="tab">📊 Stocks</button>
+          <button class="learn-tab" data-category="bonds" role="tab">🏛️ Bonds</button>
+          <button class="learn-tab" data-category="etfs" role="tab">🧺 ETFs</button>
+          <button class="learn-tab" data-category="crypto" role="tab">₿ Crypto</button>
+          <button class="learn-tab" data-category="risk" role="tab">🛡️ Risk</button>
+        </div>
+
+        <div class="concept-grid" id="concept-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- QUIZ ARENA -->
+      <section class="section" id="section-quiz">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">🧠 <span class="gradient-text">Quiz Arena</span></h1>
+            <p class="page-subtitle">Test your knowledge and earn XP. AI generates fresh questions every time!</p>
+          </div>
+        </div>
+
+        <!-- Quiz: Topic Select -->
+        <div id="quiz-select" class="quiz-select">
+          <p class="quiz-select-label">Choose a topic:</p>
+          <div class="topic-grid">
+            <button class="topic-card" data-topic="Asset Allocation and Portfolio Construction" id="topic-allocation">
+              <span class="topic-icon">🗂️</span>
+              <span class="topic-name">Asset Allocation</span>
+            </button>
+            <button class="topic-card" data-topic="Factor Investing and Smart Beta Strategies" id="topic-factors">
+              <span class="topic-icon">🔬</span>
+              <span class="topic-name">Factor Investing</span>
+            </button>
+            <button class="topic-card" data-topic="Investing Basics" id="topic-basics">
+              <span class="topic-icon">🌱</span>
+              <span class="topic-name">Investing Basics</span>
+            </button>
+            <button class="topic-card" data-topic="Stocks and the Stock Market" id="topic-stocks">
+              <span class="topic-icon">📊</span>
+              <span class="topic-name">Stocks</span>
+            </button>
+            <button class="topic-card" data-topic="Bonds and Fixed Income" id="topic-bonds">
+              <span class="topic-icon">🏛️</span>
+              <span class="topic-name">Bonds</span>
+            </button>
+            <button class="topic-card" data-topic="ETFs and Index Funds" id="topic-etfs">
+              <span class="topic-icon">🧺</span>
+              <span class="topic-name">ETFs & Funds</span>
+            </button>
+            <button class="topic-card" data-topic="Personal Finance and Budgeting" id="topic-personal">
+              <span class="topic-icon">💳</span>
+              <span class="topic-name">Personal Finance</span>
+            </button>
+            <button class="topic-card" data-topic="Cryptocurrency and Blockchain" id="topic-crypto">
+              <span class="topic-icon">₿</span>
+              <span class="topic-name">Crypto</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz: Loading -->
+        <div id="quiz-loading" class="quiz-loading hidden">
+          <div class="spinner"></div>
+          <p>Generating your quiz...</p>
+        </div>
+
+        <!-- Quiz: Question -->
+        <div id="quiz-question-view" class="quiz-question-view hidden">
+          <div class="quiz-progress-row">
+            <span id="quiz-q-label" class="quiz-q-label">Question 1 / 5</span>
+            <div class="quiz-progress-bar-track">
+              <div class="quiz-progress-bar-fill" id="quiz-progress-bar"></div>
+            </div>
+            <span id="quiz-score-live" class="quiz-score-live">Score: 0</span>
+          </div>
+          <div class="question-card glass-card" id="question-card">
+            <p class="question-text" id="question-text">Question text here</p>
+            <div class="options-list" id="options-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="explanation-box hidden" id="explanation-box">
+            <span class="explanation-icon">💡</span>
+            <p id="explanation-text"></p>
+          </div>
+          <button class="btn-primary btn-next hidden" id="btn-next-q">Next Question →</button>
+        </div>
+
+        <!-- Quiz: Results -->
+        <div id="quiz-results" class="quiz-results hidden">
+          <div class="results-card glass-card">
+            <div class="results-emoji" id="results-emoji">🏆</div>
+            <h2 class="results-title" id="results-title">Quiz Complete!</h2>
+            <div class="results-score-big" id="results-score-big">5 / 5</div>
+            <p class="results-msg" id="results-msg">Outstanding! You're an investing pro!</p>
+            <div class="results-xp-earned" id="results-xp-earned">+50 XP</div>
+            <div class="results-actions">
+              <button class="btn-primary" id="btn-quiz-again">Try Another Topic</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENARIO GAME -->
+      <section class="section" id="section-scenario">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">🎮 <span class="gradient-text">Scenario Game</span></h1>
+            <p class="page-subtitle">Real-life money decisions. What would YOU do?</p>
+          </div>
+        </div>
+
+        <div id="scenario-select" class="scenario-select">
+          <p class="scenario-select-label">Pick a situation:</p>
+          <div class="scenario-choice-grid" id="scenario-choice-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="scenario-play" class="scenario-play hidden">
+          <div class="scenario-story-card glass-card">
+            <div class="scenario-narrative" id="scenario-narrative"></div>
+            <div class="scenario-question" id="scenario-question"></div>
+            <div class="scenario-options" id="scenario-options"></div>
+          </div>
+
+          <div class="scenario-feedback glass-card hidden" id="scenario-feedback">
+            <div class="feedback-header">
+              <span id="feedback-icon" class="feedback-big-icon">🤔</span>
+              <h3 id="feedback-title">AI Verdict</h3>
+            </div>
+            <div class="feedback-content" id="feedback-content"></div>
+            <button class="btn-primary" id="btn-scenario-next">Continue →</button>
+          </div>
+
+          <div class="scenario-complete glass-card hidden" id="scenario-complete">
+            <div class="complete-icon">🏁</div>
+            <h2>Scenario Complete!</h2>
+            <p class="complete-score">You made <strong id="scenario-right-choices">3</strong> smart choices out of <strong id="scenario-total-choices">4</strong>!</p>
+            <div class="results-xp-earned" id="scenario-xp">+40 XP</div>
+            <button class="btn-primary" id="btn-scenario-restart">Try Another Scenario</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARKET NEWS -->
+      <section class="section" id="section-news">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">📰 <span class="gradient-text">Market News</span></h1>
+            <p class="page-subtitle">Real headlines, explained for students. See how the real world connects to what you're learning.</p>
+          </div>
+          <button class="btn-refresh" id="btn-refresh-news" title="Refresh news">🔄 Refresh</button>
+        </div>
+
+        <div class="news-filters" id="news-filters">
+          <button class="news-filter active" data-filter="all">All</button>
+          <button class="news-filter" data-filter="Reuters Business">Reuters</button>
+          <button class="news-filter" data-filter="CNBC Markets">CNBC</button>
+          <button class="news-filter" data-filter="MarketWatch">MarketWatch</button>
+          <button class="news-filter" data-filter="Yahoo Finance">Yahoo Finance</button>
+          <button class="news-filter" data-filter="Investing.com">Investing.com</button>
+        </div>
+
+        <div id="news-loading" class="news-loading">
+          <div class="spinner"></div>
+          <p>Fetching the latest financial news...</p>
+        </div>
+
+        <div id="news-error" class="news-error hidden">
+          <span style="font-size:2rem">📵</span>
+          <p id="news-error-msg">Could not load news. Check your connection and try refreshing.</p>
+        </div>
+
+        <div class="news-grid" id="news-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- AI Concept Overlay -->
+  <div class="overlay hidden" id="concept-overlay">
+    <div class="overlay-card glass-card">
+      <button class="overlay-close" id="overlay-close">✕</button>
+      <div class="overlay-loading" id="overlay-loading">
+        <div class="spinner"></div>
+        <p>Asking FinBot...</p>
+      </div>
+      <div class="overlay-content hidden" id="overlay-content">
+        <h2 class="overlay-title" id="overlay-title"></h2>
+        <div class="overlay-body" id="overlay-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
